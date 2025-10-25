@@ -1,0 +1,73 @@
+INICIO
+
+CREAR lista cursos
+CREAR lista historial (pila)
+CREAR lista cola_revision (cola)
+
+REPETIR
+    MOSTRAR menú principal
+    LEER opcion
+
+    SEGÚN opcion HACER
+        1 → REGISTRAR_CURSO
+            LEER nombre, nota
+            VALIDAR que nota esté entre 0 y 100
+            AGREGAR {"nombre": nombre, "nota": nota} a cursos
+
+        2 → MOSTRAR_CURSOS
+            SI cursos está vacío → mostrar mensaje
+            SINO mostrar cada curso con su nota
+
+        3 → CALCULAR_PROMEDIO
+            SI hay cursos → sumar notas y dividir entre cantidad
+            MOSTRAR promedio
+
+        4 → CONTAR_APROBADOS_REPROBADOS
+            CONTAR notas >= 60
+            MOSTRAR aprobados y reprobados
+
+        5 → BUSCAR_CURSO_LINEAL
+            LEER nombre
+            RECORRER lista cursos buscando coincidencia parcial
+            SI encontrado → mostrar curso
+
+        6 → ACTUALIZAR_NOTA
+            LEER nombre
+            BUSCAR curso exacto
+            SI encontrado → leer nueva nota
+                VALIDAR y ACTUALIZAR
+                GUARDAR cambio en historial (pila)
+
+        7 → ELIMINAR_CURSO
+            LEER nombre
+            BUSCAR curso
+            PEDIR confirmación
+            SI confirma → ELIMINAR curso
+                GUARDAR acción en historial
+
+        8 → ORDENAR_POR_NOTA
+            APLICAR método BURBUJA descendente por nota
+
+        9 → ORDENAR_POR_NOMBRE
+            APLICAR método INSERCIÓN alfabético
+
+        10 → BUSQUEDA_BINARIA
+            LEER nombre
+            SI lista ordenada por nombre → buscar por comparación
+            MOSTRAR si encontrado
+
+        11 → SIMULAR_COLA_REVISION
+            MIENTRAS curso != "fin"
+                AGREGAR curso a cola_revision
+            MIENTRAS cola no vacía
+                MOSTRAR curso en revisión
+
+        12 → MOSTRAR_HISTORIAL
+            RECORRER historial en orden inverso y mostrar
+
+        13 → SALIR del programa
+
+    FIN SEGÚN
+HASTA opcion = 13
+
+FIN
